@@ -1768,11 +1768,12 @@
     .footer-icon-link svg { opacity: 0.7; }
 
     /* ===== RESPONSIVE ===== */
+    /* ===== TABLET (max 900px) ===== */
     @media (max-width: 900px) {
-      #about { grid-template-columns: 1fr; gap: 3rem; }
-      .about-3d-scene { min-height: 360px; }
-      .ab-badge-1, .ab-badge-2, .ab-badge-3 { display: none; }
-      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      #about { grid-template-columns: 1fr; gap: 2rem; }
+      .about-3d-scene { min-height: 420px; }
+      #contact { grid-template-columns: 1fr; gap: 2.5rem; }
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .projects-grid { grid-template-columns: 1fr; }
       .ach-grid { grid-template-columns: 1fr; }
       .skills-grid { grid-template-columns: 1fr; }
@@ -1780,23 +1781,103 @@
       .skill-row:nth-child(even) { padding-left: 0; }
       .exp-card { grid-template-columns: 1fr; gap: 0.5rem; }
       .rotate-badge { display: none; }
+      #side-scroll { display: none; }
     }
+
+    /* ===== MOBILE (max 768px) ===== */
     @media (max-width: 768px) {
-      #navbar { padding: 1rem 1.5rem; }
+      /* Nav */
+      #navbar { padding: 1rem 1.25rem; }
       .nav-links {
-        position: fixed; top: 0; right: -100%; width: 75vw; height: 100vh;
+        position: fixed; top: 0; right: -100%; width: 78vw; height: 100vh;
         background: var(--cream); flex-direction: column; justify-content: center;
-        padding: 2rem; gap: 2.5rem; transition: right 0.4s ease;
+        padding: 2.5rem 2rem; gap: 2.2rem; transition: right 0.4s ease;
         border-left: 1px solid var(--border); z-index: 999;
+        box-shadow: -8px 0 30px rgba(0,0,0,0.08);
       }
       .nav-links.open { right: 0; }
+      .nav-links a { font-size: 1rem; }
       .nav-toggle { display: flex; z-index: 1001; }
       .nav-cta { display: none; }
-      #hero, #about, #experience, #projects, #skills, #achievements, #contact { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .hero-layout { grid-template-columns: 1fr; }
+
+      /* Global section padding */
+      section { padding: 4rem 1.25rem; }
+      #hero { padding: 5rem 1.25rem 2rem; }
+      #about, #experience, #projects, #skills, #achievements, #contact { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+      /* Hero */
+      .hero-layout { grid-template-columns: 1fr; gap: 0; }
       .hero-avatar-col { display: none; }
-      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-      footer { padding: 1.5rem; }
+      .hero-name { font-size: clamp(2rem, 11vw, 3.5rem); letter-spacing: -0.02em; }
+      .hero-bottom { flex-direction: column; gap: 1.2rem; padding-top: 1.5rem; }
+      .hero-role { max-width: 100%; font-size: 0.9rem; }
+      .hero-badges { gap: 0.5rem; }
+      .hero-badge { font-size: 0.65rem; padding: 0.35rem 0.8rem; }
+      .hero-deco-ai { font-size: 45vw; right: -1rem; opacity: 0.03; }
+
+      /* About */
+      #about { grid-template-columns: 1fr; }
+      .about-3d-scene { min-height: 380px; }
+      .ab-char-img { height: 340px; }
+      .big-heading { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+      .stats-row { grid-template-columns: repeat(3,1fr); }
+      .stat-num { font-size: 1.5rem; }
+
+      /* Experience */
+      .exp-card { grid-template-columns: 1fr; gap: 0.4rem; }
+      .exp-role { font-size: 1.1rem; }
+      .exp-bullets li { font-size: 0.85rem; }
+
+      /* Projects */
+      .projects-grid { grid-template-columns: 1fr; }
+      .project-card-name { font-size: 1.4rem; }
+      .project-deco-num { font-size: 5rem; }
+
+      /* Skills */
+      .skills-grid { grid-template-columns: 1fr; }
+      .skill-row:nth-child(odd) { padding-right: 0; border-right: none; }
+      .skill-row:nth-child(even) { padding-left: 0; }
+      .skill-tag { font-size: 0.75rem; padding: 0.28rem 0.7rem; }
+
+      /* Achievements */
+      .ach-grid { grid-template-columns: 1fr; }
+      .ach-card { padding: 1.5rem; }
+
+      /* Contact */
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-big { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+      .contact-hello-bg { font-size: 28vw; }
+      .contact-link { padding: 0.9rem 1.1rem; }
+
+      /* Footer */
+      footer { padding: 1.5rem 1.25rem; flex-direction: column; text-align: center; gap: 0.8rem; }
+      .footer-links { justify-content: center; }
+
+      /* Side dots — hide on mobile */
+      #side-scroll { display: none; }
+
+      /* Electron orbits — smaller on mobile */
+      .ab-electron-field { transform: scale(0.65); transform-origin: center; }
+    }
+
+    /* ===== SMALL MOBILE (max 480px) ===== */
+    @media (max-width: 480px) {
+      .hero-name { font-size: clamp(1.8rem, 10vw, 2.8rem); }
+      .hero-badges { flex-wrap: wrap; }
+      .stats-row { grid-template-columns: 1fr; gap: 1px; }
+      .about-3d-scene { min-height: 320px; }
+      .ab-char-img { height: 280px; }
+      .ab-electron-field { transform: scale(0.5); }
+      .project-card-body { padding: 1.25rem; }
+      .tech-row { gap: 0.3rem; }
+      .tech-pill { font-size: 0.62rem; padding: 0.2rem 0.5rem; }
+      .exp-card { padding: 1.5rem 0; }
+      .contact-big { font-size: clamp(1.5rem, 8vw, 2.2rem); }
+      .ach-icon { font-size: 1.8rem; }
+      .section-bg-num { font-size: 22vw; }
+      /* Avatar 3D card in hero — smaller */
+      .avatar-3d-card { width: 180px; height: 220px; }
+      .avatar-tag-name { font-size: 0.8rem; }
     }
   </style>
 </head>
